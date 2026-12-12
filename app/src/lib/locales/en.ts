@@ -11,6 +11,8 @@ export const en = {
     add: 'Add',
     somethingWrong: 'Something went wrong.',
     apiError: 'API {{status}}: {{message}}',
+    serverWaking: 'The server is waking up, this can take up to 40 seconds.',
+    serverTimeout: 'The server did not answer. Try again in a moment.',
   },
   frequency: {
     weekly: 'Weekly',

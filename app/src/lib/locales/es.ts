@@ -11,6 +11,8 @@ export const es = {
     add: 'Añadir',
     somethingWrong: 'Algo ha salido mal.',
     apiError: 'API {{status}}: {{message}}',
+    serverWaking: 'El servidor se está despertando, puede tardar hasta 40 segundos.',
+    serverTimeout: 'El servidor no ha respondido. Inténtalo de nuevo en un momento.',
   },
   frequency: {
     weekly: 'Semanal',

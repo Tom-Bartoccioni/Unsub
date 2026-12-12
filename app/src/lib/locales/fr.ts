@@ -10,6 +10,8 @@ export const fr = {
     add: 'Ajouter',
     somethingWrong: 'Une erreur est survenue.',
     apiError: 'API {{status}} : {{message}}',
+    serverWaking: "Le serveur se réveille, cela peut prendre jusqu'à 40 secondes.",
+    serverTimeout: "Le serveur n'a pas répondu. Réessayez dans un instant.",
   },
   frequency: {
     weekly: 'Hebdomadaire',
