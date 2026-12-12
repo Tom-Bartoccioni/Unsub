@@ -4,6 +4,7 @@ import {
   ScrollView,
   StatusBar,
   StyleSheet,
+  Switch,
   Text,
   useWindowDimensions,
   View,
@@ -64,7 +65,7 @@ function buildSegments(subs: Subscription[], displayCurrency: string) {
 
 export default function Dashboard() {
   const { user } = useAuth();
-  const { prefs, setNotificationsEnabled } = usePrefs();
+  const { prefs, setNotificationsEnabled, setShowCancelled } = usePrefs();
   const colors = useTheme();
   const { t } = useT();
   const insets = useSafeAreaInsets();
@@ -386,16 +387,30 @@ export default function Dashboard() {
               ))}
               {ghosted.length > 0 ? (
                 <>
-                  <Text style={styles.sectionLabel}>
-                    {t('dashboard.ghosted', { count: ghosted.length })}
-                  </Text>
-                  {ghosted.map((s) => (
-                    <SubscriptionCard
-                      key={s.id}
-                      sub={toCardData(s)}
-                      onPress={() => setDetailId(s.id)}
-                    />
-                  ))}
+                  <View style={styles.ghostedHeader}>
+                    <Text style={styles.ghostedLabel}>
+                      {t('dashboard.ghosted', { count: ghosted.length })}
+                    </Text>
+                    <View style={styles.ghostedToggle}>
+                      <Text style={styles.ghostedToggleText}>{t('dashboard.showCancelled')}</Text>
+                      <Switch
+                        value={prefs.showCancelled}
+                        onValueChange={setShowCancelled}
+                        trackColor={{ false: colors.borderStrong, true: colors.accentBlue }}
+                        thumbColor={'#ffffff'}
+                        accessibilityLabel={t('dashboard.showCancelled')}
+                      />
+                    </View>
+                  </View>
+                  {prefs.showCancelled
+                    ? ghosted.map((s) => (
+                        <SubscriptionCard
+                          key={s.id}
+                          sub={toCardData(s)}
+                          onPress={() => setDetailId(s.id)}
+                        />
+                      ))
+                    : null}
                 </>
               ) : null}
             </>
@@ -683,15 +698,22 @@ function makeStyles(colors: ColorSet) {
     },
     welcomeButtonText: { color: colors.bg, fontSize: 15, fontWeight: '700' },
     errorText: { color: colors.danger, textAlign: 'center', padding: spacing.lg },
-    sectionLabel: {
+    ghostedHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      marginTop: spacing.lg,
+      marginBottom: 4,
+    },
+    ghostedLabel: {
       color: colors.textTertiary,
       fontSize: 11,
       fontWeight: '700',
       letterSpacing: 1,
-      marginTop: spacing.lg,
-      marginBottom: 4,
       textTransform: 'uppercase',
     },
+    ghostedToggle: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    ghostedToggleText: { color: colors.textTertiary, fontSize: 12 },
     fab: {
       position: 'absolute',
       right: spacing.lg,

@@ -72,6 +72,7 @@ export const it = {
     emptyWelcome: 'Monitora il tuo primo abbonamento per vedere quanto spendi ogni mese.',
     emptyAddButton: 'Aggiungi il mio primo abbonamento',
     ghosted: 'Fantasma ({{count}})',
+    showCancelled: 'Mostra annullati',
     addSubscription: 'Aggiungi abbonamento',
     failedToLoad: 'Caricamento non riuscito',
   },

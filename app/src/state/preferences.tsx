@@ -22,6 +22,7 @@ export type Preferences = {
   displayCurrency: string;
   notificationsEnabled: boolean;
   language: LanguageCode;
+  showCancelled: boolean;
 };
 
 const DEFAULTS: Preferences = {
@@ -35,6 +36,8 @@ const DEFAULTS: Preferences = {
   // Default to the device language if it's one we support, else English. A
   // persisted choice overrides this on load.
   language: DEFAULT_LANGUAGE,
+  // Cancelled subscriptions are listed by default; the dashboard switch hides them.
+  showCancelled: true,
 };
 
 const STORAGE_KEY = 'unsub.preferences.v1';
@@ -67,6 +70,7 @@ type PreferencesContextValue = {
   setDisplayCurrency: (next: string) => void;
   setNotificationsEnabled: (next: boolean) => void;
   setLanguage: (next: LanguageCode) => void;
+  setShowCancelled: (next: boolean) => void;
 };
 
 const PreferencesContext = createContext<PreferencesContextValue | null>(null);
@@ -114,6 +118,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
         applyLanguage(next);
         persist({ ...prefs, language: next });
       },
+      setShowCancelled: (next) => persist({ ...prefs, showCancelled: next }),
     }),
     [prefs, ready, persist],
   );

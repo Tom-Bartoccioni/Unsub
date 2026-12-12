@@ -71,6 +71,7 @@ export const fr = {
     emptyWelcome: 'Suivez votre premier abonnement pour voir ce que vous dépensez chaque mois.',
     emptyAddButton: 'Ajouter mon premier abonnement',
     ghosted: 'Résiliés ({{count}})',
+    showCancelled: 'Afficher les résiliés',
     addSubscription: 'Ajouter un abonnement',
     failedToLoad: 'Échec du chargement',
   },

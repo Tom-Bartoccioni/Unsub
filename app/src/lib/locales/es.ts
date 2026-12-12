@@ -72,6 +72,7 @@ export const es = {
     emptyWelcome: 'Controla tu primera suscripción para ver cuánto gastas cada mes.',
     emptyAddButton: 'Añadir mi primera suscripción',
     ghosted: 'Fantasma ({{count}})',
+    showCancelled: 'Mostrar canceladas',
     addSubscription: 'Añadir suscripción',
     failedToLoad: 'Error al cargar',
   },

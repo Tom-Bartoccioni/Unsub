@@ -71,6 +71,7 @@ export const en = {
     emptyWelcome: 'Track your first subscription to see what you spend each month.',
     emptyAddButton: 'Add my first subscription',
     ghosted: 'Ghosted ({{count}})',
+    showCancelled: 'Show cancelled',
     addSubscription: 'Add subscription',
     failedToLoad: 'Failed to load',
   },
