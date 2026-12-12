@@ -3,8 +3,23 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('./firebase', () => ({ getFirebaseAuth: () => ({ currentUser: null }) }));
 vi.mock('./i18n', () => ({ t: (k: string) => k }));
 
-import { ApiError, apiFetch } from './api';
+import { ApiError, apiFetch, describeApiError } from './api';
 import { REQUEST_TIMEOUT_MS, subscribeSlow } from './slowRequests';
+
+describe('describeApiError', () => {
+  const t = (key: string, opts?: Record<string, unknown>) =>
+    `${key}:${opts?.status as number}:${opts?.message as string}`;
+
+  it('returns the message alone for a status 0 error', () => {
+    expect(describeApiError(new ApiError(0, 'no answer'), t)).toBe('no answer');
+  });
+
+  it('uses common.apiError for a real HTTP status', () => {
+    expect(describeApiError(new ApiError(502, 'bad gateway'), t)).toBe(
+      'common.apiError:502:bad gateway',
+    );
+  });
+});
 
 describe('apiFetch', () => {
   beforeEach(() => {

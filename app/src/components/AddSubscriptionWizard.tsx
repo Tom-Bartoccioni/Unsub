@@ -18,7 +18,7 @@ import { WheelPicker } from './WheelPicker';
 import { defaultPlan, type CatalogService } from '@/data/catalog';
 import { useCatalog } from '@/lib/catalog';
 import { categoryFor } from '@/lib/categories';
-import { ApiError, apiFetch } from '@/lib/api';
+import { ApiError, apiFetch, describeApiError } from '@/lib/api';
 import { formatPrice, SUPPORTED_CURRENCIES } from '@/lib/money';
 import { radius, spacing, type ColorSet } from '@/theme';
 import { useT, useTheme } from '@/state/preferences';
@@ -180,7 +180,7 @@ export function AddSubscriptionWizard({
     } catch (e) {
       setError(
         e instanceof ApiError
-          ? t('common.apiError', { status: e.status, message: e.message })
+          ? describeApiError(e, t)
           : e instanceof Error
             ? e.message
             : t('wizard.failedToAdd'),

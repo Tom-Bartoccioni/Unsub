@@ -14,7 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { BrandIcon } from './BrandIcon';
 import { WheelPicker } from './WheelPicker';
-import { ApiError, apiFetch } from '@/lib/api';
+import { ApiError, apiFetch, describeApiError } from '@/lib/api';
 import { SUPPORTED_CURRENCIES } from '@/lib/money';
 import { radius, spacing, type ColorSet } from '@/theme';
 import { useT, useTheme } from '@/state/preferences';
@@ -222,7 +222,7 @@ export function ReactivateModal({
     } catch (e) {
       setError(
         e instanceof ApiError
-          ? t('common.apiError', { status: e.status, message: e.message })
+          ? describeApiError(e, t)
           : e instanceof Error
             ? e.message
             : t('reactivate.failed'),

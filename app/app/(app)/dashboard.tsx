@@ -12,7 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '@/state/auth';
 import { usePrefs, useTheme, useT } from '@/state/preferences';
-import { ApiError, apiFetch } from '@/lib/api';
+import { ApiError, apiFetch, describeApiError } from '@/lib/api';
 import { refreshPaymentsCache } from '@/lib/paymentsCache';
 import { preloadLogoColors } from '@/lib/logoColor';
 import { maybePromptForNotificationsOnFirstLogin } from '@/lib/push';
@@ -107,7 +107,7 @@ export default function Dashboard() {
         if (cancelled) return;
         const msg =
           e instanceof ApiError
-            ? t('common.apiError', { status: e.status, message: e.message })
+            ? describeApiError(e, t)
             : e instanceof Error
               ? e.message
               : t('dashboard.failedToLoad');

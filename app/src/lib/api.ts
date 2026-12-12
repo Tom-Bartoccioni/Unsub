@@ -15,6 +15,16 @@ export class ApiError extends Error {
   }
 }
 
+// Status 0 means a client-side failure (timeout): its message is already
+// user-facing, so skip the "API 0:" prefix.
+export function describeApiError(
+  e: ApiError,
+  t: (key: string, opts?: Record<string, unknown>) => string,
+): string {
+  if (e.status === 0) return e.message;
+  return t('common.apiError', { status: e.status, message: e.message });
+}
+
 async function getIdToken(): Promise<string | null> {
   const user = getFirebaseAuth().currentUser;
   if (!user) return null;

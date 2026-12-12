@@ -9,7 +9,7 @@ import { AllTransactionsSheet } from './AllTransactionsSheet';
 import { CategoryPickerSheet } from './CategoryPickerSheet';
 import { UnsubscribeModal } from './UnsubscribeModal';
 import { ReactivateModal } from './ReactivateModal';
-import { ApiError, apiFetch } from '@/lib/api';
+import { ApiError, apiFetch, describeApiError } from '@/lib/api';
 import { getCachedHistory } from '@/lib/paymentsCache';
 import { categoryColor, categoryFor, curatedBrandColor } from '@/lib/categories';
 import { useLogoColor } from '@/lib/logoColor';
@@ -376,7 +376,7 @@ export function SubscriptionDetailModal({
 }
 
 function humanize(e: unknown, verb: 'update' | 'delete', t: ReturnType<typeof useT>['t']): string {
-  if (e instanceof ApiError) return t('common.apiError', { status: e.status, message: e.message });
+  if (e instanceof ApiError) return describeApiError(e, t);
   if (e instanceof Error) return e.message;
   return verb === 'update' ? t('detail.failedUpdate') : t('detail.failedDelete');
 }
