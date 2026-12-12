@@ -34,12 +34,14 @@
 ### Task 1: vitest in `app` + renewal logic
 
 **Files:**
+
 - Modify: `app/package.json` (devDependency `vitest` `^3.2.4`, script `"test": "vitest run"`)
 - Create: `app/vitest.config.ts` (resolve alias `@` → `./src`, `test.include: ['src/**/*.test.ts']`, environment `node`)
 - Create: `app/src/lib/renewals.ts`
 - Test: `app/src/lib/renewals.test.ts`
 
 **Interfaces:**
+
 - Produces:
   - `type RenewalDay = 'today' | 'tomorrow'`
   - `imminentRenewals(subs: Subscription[], now: Date): { sub: Subscription; day: RenewalDay }[]` sorted today first, then by provider name.
@@ -62,11 +64,13 @@
 ### Task 2: slow request tracker + `apiFetch` timeout
 
 **Files:**
+
 - Create: `app/src/lib/slowRequests.ts`
 - Modify: `app/src/lib/api.ts`
 - Test: `app/src/lib/slowRequests.test.ts`, `app/src/lib/api.test.ts`
 
 **Interfaces:**
+
 - Produces:
   - `SLOW_AFTER_MS = 5000`, `REQUEST_TIMEOUT_MS = 60000` (exported from `slowRequests.ts`).
   - `trackRequest(): () => void` starts tracking one request and returns its `done` callback (idempotent).
@@ -88,10 +92,12 @@
 ### Task 3: global waking notice
 
 **Files:**
+
 - Create: `app/src/components/ServerWakingNotice.tsx`
 - Modify: `app/app/_layout.tsx` (render it inside `PreferencesProvider`, after `<Slot />`)
 
 **Interfaces:**
+
 - Consumes: `subscribeSlow` (Task 2), `useT`, theme colours via the existing theme hook used by other components.
 
 - [ ] **Step 1: Implement** `ServerWakingNotice()`: subscribes in `useEffect`, renders nothing when not slow, otherwise an absolutely positioned pill at the bottom (above safe area) with a small `ActivityIndicator` and `t('common.serverWaking')`; `pointerEvents="none"` so it never blocks taps.
@@ -101,6 +107,7 @@
 ### Task 4: confirm before delete
 
 **Files:**
+
 - Modify: `app/src/components/SubscriptionDetailModal.tsx` (around `onDelete` l.216 and the delete link l.333)
 
 - [ ] **Step 1: Implement** a `confirmingDelete` state: the "Delete permanently" link sets it; when true, render a row with `t('detail.deleteConfirm')` ("Delete this subscription?"), a destructive button `t('detail.deleteConfirmYes')` ("Delete") that calls the existing `onDelete`, and `t('common.cancel')` (reuse if it exists, else add) that resets it. Reset `confirmingDelete` when the modal's `sub` changes or closes. Buttons disabled while `busy`.
@@ -111,6 +118,7 @@
 ### Task 5: empty state + price locale
 
 **Files:**
+
 - Modify: `app/app/(app)/dashboard.tsx` (empty block l.351-361, donut l.276-291, `DecimalCenteredPrice` l.430-473)
 
 - [ ] **Step 1: Implement**: when `subs.length === 0` and not loading, skip the donut and render the welcome line `t('dashboard.emptyWelcome')` ("Track your first subscription to see what you spend each month.") and a primary button `t('dashboard.emptyAddButton')` ("Add my first subscription") calling `setAdding(true)`. The filter-specific empty text (`emptyClearFilter`) is unchanged. `DecimalCenteredPrice` passes `localeTag()` instead of `undefined` to `Intl.NumberFormat`.
@@ -121,10 +129,12 @@
 ### Task 6: show cancelled toggle
 
 **Files:**
+
 - Modify: `app/src/state/preferences.tsx` (`Preferences`, `DEFAULTS`, context value: `setShowCancelled(next: boolean)`)
 - Modify: `app/app/(app)/dashboard.tsx` (ghosted section l.371-384)
 
 **Interfaces:**
+
 - Produces: `usePrefs().prefs.showCancelled: boolean` and `usePrefs().setShowCancelled(next: boolean): void`.
 
 - [ ] **Step 1: Implement** the preference (stored values without the key load as `true` through the existing `{ ...DEFAULTS, ...stored }` merge; check that merge exists, add it if not). In the dashboard, put a `Switch` labelled `t('dashboard.showCancelled')` ("Show cancelled") in the ghosted section header; the header and count always render when `ghosted.length > 0`, the cards only when `showCancelled`.
@@ -135,10 +145,12 @@
 ### Task 7: imminent renewal banner
 
 **Files:**
+
 - Create: `app/src/components/RenewalBanner.tsx`
 - Modify: `app/app/(app)/dashboard.tsx` (above `summaryRow` l.317)
 
 **Interfaces:**
+
 - Consumes: `imminentRenewals`, `shouldShowBanner`, `utcDay`, `BannerDismissal` (Task 1); `formatPrice` from `@/lib/money`; AsyncStorage.
 - Produces: `RenewalBanner(props: { subs: Subscription[]; onOpen: (id: string) => void })`.
 
@@ -150,6 +162,7 @@
 ### Task 8: final checks and docs
 
 **Files:**
+
 - Modify: `free_roadmap.md` (tick F1-T01..T05 and F2-T01..T04, add a line under Current Focus dated 2026-12-12 explaining T02, T03 and F2-T04 were adapted to the card + modal UI)
 
 - [ ] **Step 1: Run** from the root: `pnpm format:check && pnpm lint && pnpm typecheck && pnpm test`. Expected: all pass (run `pnpm prettier --write` on changed files first if needed).

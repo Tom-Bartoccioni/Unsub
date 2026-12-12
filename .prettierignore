@@ -20,3 +20,6 @@ app/expo-env.d.ts
 # Native scaffolding
 android
 ios
+
+# Local agent scratch (git-ignored)
+.superpowers

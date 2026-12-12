@@ -13,15 +13,15 @@ that UI below.
 
 ## Current state (checked in the code on 2026-12-12)
 
-| Task | State |
-|---|---|
-| F1-T01 mark as cancelled / reactivate | Done: `SubscriptionDetailModal` ghost / reactivate button |
-| F1-T02 confirm before delete | Not done: "Delete permanently" deletes on first tap (`SubscriptionDetailModal.tsx` `onDelete`) |
-| F1-T03 empty state | Partial: text only, the donut still renders with a zero total |
-| F1-T04 currency formatting | Done: `lib/money.ts` `formatPrice`; `DecimalCenteredPrice` in `dashboard.tsx` uses the device locale instead of the app language |
-| F1-T05 persist "show cancelled" | The toggle does not exist: cancelled subs always show in their own section |
-| F2 imminent renewal banner | Not done: only the "Next 7 days" summary card exists |
-| Server waking notice | Not done: `lib/api.ts` has no timeout and no slow-request signal |
+| Task                                  | State                                                                                                                            |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| F1-T01 mark as cancelled / reactivate | Done: `SubscriptionDetailModal` ghost / reactivate button                                                                        |
+| F1-T02 confirm before delete          | Not done: "Delete permanently" deletes on first tap (`SubscriptionDetailModal.tsx` `onDelete`)                                   |
+| F1-T03 empty state                    | Partial: text only, the donut still renders with a zero total                                                                    |
+| F1-T04 currency formatting            | Done: `lib/money.ts` `formatPrice`; `DecimalCenteredPrice` in `dashboard.tsx` uses the device locale instead of the app language |
+| F1-T05 persist "show cancelled"       | The toggle does not exist: cancelled subs always show in their own section                                                       |
+| F2 imminent renewal banner            | Not done: only the "Next 7 days" summary card exists                                                                             |
+| Server waking notice                  | Not done: `lib/api.ts` has no timeout and no slow-request signal                                                                 |
 
 ## Goals
 
@@ -72,17 +72,17 @@ that UI below.
 
 ## Approaches
 
-| Approach | Trade-off | Decision |
-|---|---|---|
-| Delete confirm with `Alert.alert` | Native look, but a no-op on web | Rejected |
-| Inline confirm row in the modal | Works everywhere, small code | **Chosen** |
-| Empty state auto-opens the wizard (roadmap wording) | Fast start, intrusive on first launch | Rejected |
-| Empty state with a primary button | One extra tap, calm first screen | **Chosen** |
-| Banner tap scrolls and highlights a card (roadmap wording) | Needs refs and animation; the detail lives in a modal anyway | Rejected |
-| Banner tap opens the detail modal | Reuses existing UI | **Chosen** |
-| Waking notice per screen | Each screen must handle it | Rejected |
-| Global slow-request signal from `apiFetch` plus one notice component at the root | One place, every call covered | **Chosen** |
-| Persist with `expo-secure-store` | Not on web | Rejected, AsyncStorage |
+| Approach                                                                         | Trade-off                                                    | Decision               |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------ | ---------------------- |
+| Delete confirm with `Alert.alert`                                                | Native look, but a no-op on web                              | Rejected               |
+| Inline confirm row in the modal                                                  | Works everywhere, small code                                 | **Chosen**             |
+| Empty state auto-opens the wizard (roadmap wording)                              | Fast start, intrusive on first launch                        | Rejected               |
+| Empty state with a primary button                                                | One extra tap, calm first screen                             | **Chosen**             |
+| Banner tap scrolls and highlights a card (roadmap wording)                       | Needs refs and animation; the detail lives in a modal anyway | Rejected               |
+| Banner tap opens the detail modal                                                | Reuses existing UI                                           | **Chosen**             |
+| Waking notice per screen                                                         | Each screen must handle it                                   | Rejected               |
+| Global slow-request signal from `apiFetch` plus one notice component at the root | One place, every call covered                                | **Chosen**             |
+| Persist with `expo-secure-store`                                                 | Not on web                                                   | Rejected, AsyncStorage |
 
 ## Testing
 
