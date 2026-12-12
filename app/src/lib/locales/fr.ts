@@ -68,6 +68,8 @@ export const fr = {
     emptyNoSubs: 'Aucun abonnement pour le moment',
     emptyClearFilter: 'Effacez le filtre pour tout voir.',
     emptyAddFirst: 'Touchez le bouton + pour suivre le premier.',
+    emptyWelcome: 'Suivez votre premier abonnement pour voir ce que vous dépensez chaque mois.',
+    emptyAddButton: 'Ajouter mon premier abonnement',
     ghosted: 'Résiliés ({{count}})',
     addSubscription: 'Ajouter un abonnement',
     failedToLoad: 'Échec du chargement',

@@ -68,6 +68,8 @@ export const en = {
     emptyNoSubs: 'No subscriptions yet',
     emptyClearFilter: 'Clear the filter to see everything.',
     emptyAddFirst: 'Tap the + button to track your first one.',
+    emptyWelcome: 'Track your first subscription to see what you spend each month.',
+    emptyAddButton: 'Add my first subscription',
     ghosted: 'Ghosted ({{count}})',
     addSubscription: 'Add subscription',
     failedToLoad: 'Failed to load',

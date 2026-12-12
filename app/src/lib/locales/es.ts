@@ -69,6 +69,8 @@ export const es = {
     emptyNoSubs: 'Aún no hay suscripciones',
     emptyClearFilter: 'Quita el filtro para verlo todo.',
     emptyAddFirst: 'Toca el botón + para controlar la primera.',
+    emptyWelcome: 'Controla tu primera suscripción para ver cuánto gastas cada mes.',
+    emptyAddButton: 'Añadir mi primera suscripción',
     ghosted: 'Fantasma ({{count}})',
     addSubscription: 'Añadir suscripción',
     failedToLoad: 'Error al cargar',

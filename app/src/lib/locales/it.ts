@@ -69,6 +69,8 @@ export const it = {
     emptyNoSubs: 'Ancora nessun abbonamento',
     emptyClearFilter: 'Rimuovi il filtro per vedere tutto.',
     emptyAddFirst: 'Tocca il pulsante + per monitorare il primo.',
+    emptyWelcome: 'Monitora il tuo primo abbonamento per vedere quanto spendi ogni mese.',
+    emptyAddButton: 'Aggiungi il mio primo abbonamento',
     ghosted: 'Fantasma ({{count}})',
     addSubscription: 'Aggiungi abbonamento',
     failedToLoad: 'Caricamento non riuscito',

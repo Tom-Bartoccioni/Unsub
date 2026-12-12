@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '@/state/auth';
 import { usePrefs, useTheme, useT } from '@/state/preferences';
+import { localeTag } from '@/lib/i18n';
 import { ApiError, apiFetch, describeApiError } from '@/lib/api';
 import { refreshPaymentsCache } from '@/lib/paymentsCache';
 import { preloadLogoColors } from '@/lib/logoColor';
@@ -171,6 +172,9 @@ export default function Dashboard() {
   // don't contribute to upcoming/annual; trial subs do (they'll convert
   // unless cancelled).
   const activeSubs = useMemo(() => subs.filter((s) => s.status !== 'cancelled'), [subs]);
+  // Nothing tracked yet: welcome instead of an empty donut. While loading, the
+  // splash donut keeps running; the welcome only replaces it once loading ends.
+  const showWelcome = !loading && !error && subs.length === 0;
 
   // Renewals hitting in the next 7 days. Each row counts once at its
   // amount in display currency (a weekly sub might also charge again
@@ -254,7 +258,19 @@ export default function Dashboard() {
         </View>
 
         <View style={styles.donutWrap}>
-          {splashDone ? (
+          {showWelcome ? (
+            <View style={styles.welcome}>
+              <Text style={styles.emptyTitle}>{t('dashboard.emptyNoSubs')}</Text>
+              <Text style={styles.welcomeBody}>{t('dashboard.emptyWelcome')}</Text>
+              <Pressable
+                style={({ pressed }) => [styles.welcomeButton, pressed && styles.fabPressed]}
+                onPress={() => setAdding(true)}
+                accessibilityRole="button"
+              >
+                <Text style={styles.welcomeButtonText}>{t('dashboard.emptyAddButton')}</Text>
+              </Pressable>
+            </View>
+          ) : splashDone ? (
             <Donut
               segments={segments}
               size={donutSize}
@@ -346,7 +362,7 @@ export default function Dashboard() {
         ) : null}
 
         <View style={styles.list}>
-          {loading ? null : error ? (
+          {loading || showWelcome ? null : error ? (
             <Text style={styles.errorText}>{error}</Text>
           ) : visible.length === 0 && ghosted.length === 0 ? (
             <View style={styles.empty}>
@@ -439,7 +455,7 @@ function DecimalCenteredPrice({
   let digits = '';
   let symbol = '';
   try {
-    const parts = new Intl.NumberFormat(undefined, {
+    const parts = new Intl.NumberFormat(localeTag(), {
       style: 'currency',
       currency,
       minimumFractionDigits: 2,
@@ -655,6 +671,17 @@ function makeStyles(colors: ColorSet) {
     empty: { alignItems: 'center', padding: spacing.xl, gap: 6 },
     emptyTitle: { color: colors.textPrimary, fontSize: 16, fontWeight: '600' },
     emptyBody: { color: colors.textTertiary, fontSize: 13 },
+    welcome: { alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.xl },
+    welcomeBody: { color: colors.textSecondary, fontSize: 14, textAlign: 'center' },
+    welcomeButton: {
+      marginTop: spacing.sm,
+      paddingHorizontal: spacing.lg,
+      paddingVertical: spacing.md,
+      borderRadius: radius.pill,
+      // Inverted like the FAB and the wizard CTA.
+      backgroundColor: colors.textPrimary,
+    },
+    welcomeButtonText: { color: colors.bg, fontSize: 15, fontWeight: '700' },
     errorText: { color: colors.danger, textAlign: 'center', padding: spacing.lg },
     sectionLabel: {
       color: colors.textTertiary,
