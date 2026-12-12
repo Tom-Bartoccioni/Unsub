@@ -6,6 +6,7 @@ import { AuthProvider } from '@/state/auth';
 import { PreferencesProvider } from '@/state/preferences';
 import { ensureAndroidChannel } from '@/lib/push';
 import { initCatalog } from '@/lib/catalog';
+import { ServerWakingNotice } from '@/components/ServerWakingNotice';
 
 export default function RootLayout() {
   // Register the Android notification channel at startup so heads-up pushes
@@ -23,6 +24,7 @@ export default function RootLayout() {
         <AuthProvider>
           <StatusBar style="auto" />
           <Slot />
+          <ServerWakingNotice />
         </AuthProvider>
       </PreferencesProvider>
     </SafeAreaProvider>
