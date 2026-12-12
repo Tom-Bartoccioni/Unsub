@@ -38,8 +38,9 @@ Same conventions as [ROADMAP.md](ROADMAP.md): `[ ]` todo · `[~]` in progress ·
 ## Current Focus
 
 - **Status (2026-11-05):** Phase F3 (native push + hourly cron) is **shipped**: `push_tokens` and `user_timezone` migrations, `POST /me/push-tokens`, `POST /admin/notify-renewals`, `notify-renewals.yml` (hourly) and `rollover.yml` (daily). Parts of F1 are in (currency formatting via `Intl.NumberFormat`, cancelled state, reactivate flow). The checkboxes below have not been flipped one by one; treat this note as the source of truth.
-- **Next:** remaining F1 / F2 polish items, then a hosted web build of the app as a public demo.
-- **Last updated:** 2026-11-05
+- **Status (2026-12-12):** Phases F1 and F2 are **done** on `feat/free-tier-polish`. Tasks were adapted to the card + detail modal UI: F1-T01 was already in place (ghost / reactivate in the modal). F1-T02 is an inline confirm row in the detail modal ("Delete permanently" link, no ✕ button). F1-T03 shows a welcome line and an "Add my first subscription" button instead of auto-opening the wizard. F1-T05 persists the "Show cancelled" switch in AsyncStorage (not `expo-secure-store`, which is not available on web). F2-T03 stores the dismissal in AsyncStorage for the same reason. F2-T04 opens the subscription's detail modal instead of scrolling to a card. Also added: API calls abort after 60 s, and a global notice shows after 5 s while the API wakes up.
+- **Next:** hosted web build of the app as a public demo.
+- **Last updated:** 2026-12-12
 
 ---
 
@@ -58,7 +59,7 @@ Same conventions as [ROADMAP.md](ROADMAP.md): `[ ]` todo · `[~]` in progress ·
 
 ---
 
-## Phase F1 — Manual tracker polish `[ ]`
+## Phase F1 — Manual tracker polish `[x]`
 
 **Goal:** the manual flow feels finished, not bare-bones.
 
@@ -66,15 +67,15 @@ Same conventions as [ROADMAP.md](ROADMAP.md): `[ ]` todo · `[~]` in progress ·
 
 **Tasks:**
 
-- `[ ]` `F1-T01` Add a "Mark as cancelled" button to the inline edit form (toggles `status` between `active` ↔ `cancelled`). Backend already supports it (PATCH `/subscriptions/:id`).
-- `[ ]` `F1-T02` Confirm-before-delete on the ✕ button (a small inline confirm rather than a modal — modal-free RN web is simpler).
-- `[ ]` `F1-T03` Empty-state polish: when `subs.length === 0`, open the AddSubscriptionForm by default with a friendly hint above it ("Track your first subscription").
-- `[ ]` `F1-T04` Currency / amount formatting via `Intl.NumberFormat`: `€17.99` instead of `17.99 EUR`. Locale-aware (browser default).
-- `[ ]` `F1-T05` Persist the `showCancelled` toggle in `expo-secure-store` so it survives reloads.
+- `[x]` `F1-T01` Add a "Mark as cancelled" button to the inline edit form (toggles `status` between `active` ↔ `cancelled`). Backend already supports it (PATCH `/subscriptions/:id`).
+- `[x]` `F1-T02` Confirm-before-delete on the ✕ button (a small inline confirm rather than a modal — modal-free RN web is simpler).
+- `[x]` `F1-T03` Empty-state polish: when `subs.length === 0`, open the AddSubscriptionForm by default with a friendly hint above it ("Track your first subscription").
+- `[x]` `F1-T04` Currency / amount formatting via `Intl.NumberFormat`: `€17.99` instead of `17.99 EUR`. Locale-aware (browser default).
+- `[x]` `F1-T05` Persist the `showCancelled` toggle in `expo-secure-store` so it survives reloads.
 
 ---
 
-## Phase F2 — Enhanced in-app banner `[ ]`
+## Phase F2 — Enhanced in-app banner `[x]`
 
 **Goal:** when a sub renews in <24h, the user notices it the moment they open the app.
 
@@ -82,10 +83,10 @@ Same conventions as [ROADMAP.md](ROADMAP.md): `[ ]` todo · `[~]` in progress ·
 
 **Tasks:**
 
-- `[ ]` `F2-T01` Compute imminent-renewal candidates (≤24h, status active/trial) on dashboard mount.
-- `[ ]` `F2-T02` Render a colored banner above the page header listing them ("ChatGPT Plus charges in 12 hours · $20.00").
-- `[ ]` `F2-T03` Dismiss button stores `{date, ids}` in `expo-secure-store`; same set on the same day stays hidden.
-- `[ ]` `F2-T04` Click the banner → scrolls to the corresponding subscription card (highlight pulse).
+- `[x]` `F2-T01` Compute imminent-renewal candidates (≤24h, status active/trial) on dashboard mount.
+- `[x]` `F2-T02` Render a colored banner above the page header listing them ("ChatGPT Plus charges in 12 hours · $20.00").
+- `[x]` `F2-T03` Dismiss button stores `{date, ids}` in `expo-secure-store`; same set on the same day stays hidden.
+- `[x]` `F2-T04` Click the banner → scrolls to the corresponding subscription card (highlight pulse).
 
 ---
 
