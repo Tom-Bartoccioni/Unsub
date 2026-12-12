@@ -4,8 +4,9 @@
 //
 // Distribution: this bundled catalog is the OFFLINE FALLBACK. At runtime the
 // app refreshes it from the API (served from Render), so a price correction
-// ships without republishing the app. The `cancel*` fields are additionally
-// kept fresh by a backend cron that syncs justdeleteme's sites.json.
+// ships without republishing the app. The `cancel*` and `billing` fields are
+// curated by hand in each category file (a safe cancel/manage-membership URL,
+// never an account-deletion page).
 //
 // Prices are "last known / approximate" — no authoritative pricing API exists
 // (see the Phase 1 research). Each service stamps `pricesUpdatedAt` so the UI

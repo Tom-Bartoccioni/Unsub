@@ -2,8 +2,8 @@ import type { CatalogService } from './types';
 
 // VIDEO STREAMING catalog. Prices verified via web search for the
 // French/European market, mid-2026. Native currency: EUR for services sold in
-// Europe, USD only for US-only services. All cancel* fields intentionally
-// omitted (synced separately from justdeleteme).
+// Europe, USD only for US-only services. cancel* and billing fields are
+// curated by hand.
 export const VIDEO_STREAMING: CatalogService[] = [
   {
     id: 'netflix',

@@ -3,8 +3,8 @@
 // the add-subscription wizard.
 //
 // This bundled catalog is the OFFLINE FALLBACK. At runtime the app refreshes
-// it from the API (see lib/catalog.ts); the cancel* fields are additionally
-// kept fresh by a backend cron syncing justdeleteme.
+// it from the API (see lib/catalog.ts). The cancel* fields are curated by hand
+// in each category file.
 
 import type { CatalogPlan, CatalogService } from './types';
 import { defaultPlan } from './types';

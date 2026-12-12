@@ -207,7 +207,7 @@ EXPO_PUBLIC_API_URL=http://localhost:3000
    - **Instance Type:** Free
    - **Health Check Path:** `/health`
 3. **Environment** tab — add the same keys as `api/.env`, but point `DATABASE_URL` at the Neon `staging` branch and set `NODE_ENV=staging`. Render auto-injects `RENDER_GIT_COMMIT`; if you want it surfaced via `/health`, also add `GITHUB_SHA` with value `${RENDER_GIT_COMMIT}` (Render supports variable references), otherwise `/health` reports `commit: "dev"`.
-4. Click **Create Web Service**. The Dockerfile's `CMD` runs `node dist/db/migrate.js && node dist/index.js`, so migrations apply on every container boot. First build takes ~5 min. When it goes green, copy the public URL (`https://unsub-api.onrender.com`). Smoke test: `curl https://unsub-api.onrender.com/health` → `{"status":"ok","commit":"<sha>"}`.
+4. Click **Create Web Service**. The Dockerfile's `CMD` runs `node dist/db/migrate.js && node dist/db/seed-catalog.js && node dist/index.js`, so migrations and the catalog seed apply on every container boot. First build takes ~5 min. When it goes green, copy the public URL (`https://unsub-api.onrender.com`). Smoke test: `curl https://unsub-api.onrender.com/health` → `{"status":"ok","commit":"<sha>"}`.
 
 ### 6. GitHub repo + CI
 
@@ -224,7 +224,7 @@ EXPO_PUBLIC_API_URL=http://localhost:3000
 
 1. `pnpm dlx eas-cli login`
 2. `pnpm dlx eas-cli init` (links the project to your Expo account; updates `app.json` with `extra.eas.projectId`).
-3. Edit `app/eas.json` — replace `https://REPLACE-WITH-RAILWAY-URL.up.railway.app` with the live Railway URL in **both** `preview` and `production` blocks.
+3. Check `app/eas.json`: `EXPO_PUBLIC_API_URL` points at the Render API (`https://unsub-api.onrender.com`) in **both** `preview` and `production` blocks. Change it there if the API moves.
 4. `pnpm dlx eas-cli build --profile preview --platform android` — cloud build (~10–20 min). Returns an install link for the APK.
 5. Add Firebase **Authorized domains** for the Expo dev URL if testing via `expo start --web` (`localhost` is allowed by default).
 

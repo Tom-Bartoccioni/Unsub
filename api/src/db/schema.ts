@@ -147,8 +147,8 @@ export type PaymentEventInsert = typeof paymentEvents.$inferInsert;
 
 // The vendor catalog served to the app (GET /catalog). Seeded from the app's
 // bundled catalog (app/src/data/catalog via scripts/build-catalog-seed), then
-// kept fresh in place: prices editable without an app release, and the
-// cancellation columns refreshed by the justdeleteme sync job. The app pulls
+// re-seeded on every boot (Dockerfile CMD) so price and curated cancellation
+// edits ship without an app release. The app pulls
 // this at startup and caches it, falling back to its bundled copy offline.
 export type CatalogPlan = {
   name: string;

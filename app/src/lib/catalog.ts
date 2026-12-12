@@ -1,7 +1,7 @@
 // Runtime catalog: serves the bundled catalog immediately, then refreshes from
 // the API (GET /catalog) in the background and caches the result so the app
-// tracks server-side price corrections and justdeleteme cancellation links
-// without an app-store release. Offline or on any error, the bundled copy (or
+// tracks server-side price and cancellation-link corrections without an
+// app-store release. Offline or on any error, the bundled copy (or
 // the last cached one) is used — the catalog never blocks or fails the UI.
 
 import { useEffect, useState } from 'react';
@@ -110,7 +110,7 @@ export async function initCatalog(): Promise<void> {
 
   // Always revalidate on launch. The conditional GET makes this cheap: a 304
   // when nothing changed, a full body only when the catalog actually moved
-  // (price edit, justdeleteme cancellation-link sync). This is what makes
+  // (price or cancellation-link edit). This is what makes
   // server-side updates show up on the next open.
   const remote = await fetchRemote(cached?.etag);
   if (remote.status === 'ok') {
