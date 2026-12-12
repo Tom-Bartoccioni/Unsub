@@ -42,3 +42,18 @@ export function shouldShowBanner(
   if (!dismissed || dismissed.date !== today) return true;
   return ids.some((id) => !dismissed.ids.includes(id));
 }
+
+/** Parse a stored dismissal; anything that is not `{ date: string, ids: string[] }` counts as none. */
+export function parseDismissal(raw: string | null): BannerDismissal | null {
+  if (raw === null) return null;
+  try {
+    const value: unknown = JSON.parse(raw);
+    if (typeof value !== 'object' || value === null) return null;
+    const { date, ids } = value as { date?: unknown; ids?: unknown };
+    if (typeof date !== 'string') return null;
+    if (!Array.isArray(ids) || !ids.every((id) => typeof id === 'string')) return null;
+    return { date, ids: ids as string[] };
+  } catch {
+    return null;
+  }
+}

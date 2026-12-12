@@ -27,6 +27,7 @@ import { LoadingDonut } from '@/components/LoadingDonut';
 import { SubscriptionCard, type SubscriptionCardData } from '@/components/SubscriptionCard';
 import { SubscriptionDetailModal } from '@/components/SubscriptionDetailModal';
 import { AddSubscriptionWizard } from '@/components/AddSubscriptionWizard';
+import { RenewalBanner } from '@/components/RenewalBanner';
 import { SettingsModal } from '@/components/SettingsModal';
 import { StatsModal } from '@/components/StatsModal';
 import type { Subscription, SubscriptionsResponse } from '@/types';
@@ -329,6 +330,8 @@ export default function Dashboard() {
             })}
           </View>
         ) : null}
+
+        {!loading ? <RenewalBanner subs={activeSubs} onOpen={setDetailId} /> : null}
 
         {activeSubs.length > 0 ? (
           <View style={styles.summaryRow}>

@@ -53,6 +53,11 @@ export const it = {
     errSignInFailed: 'Accesso non riuscito',
     errSignUpFailed: 'Registrazione non riuscita',
   },
+  banner: {
+    today: 'Si rinnova oggi: {{name}} · {{amount}}',
+    tomorrow: 'Si rinnova domani: {{name}} · {{amount}}',
+    dismiss: 'Chiudi',
+  },
   dashboard: {
     statistics: 'Statistiche',
     settings: 'Impostazioni',

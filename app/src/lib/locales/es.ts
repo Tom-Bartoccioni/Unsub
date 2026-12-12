@@ -53,6 +53,11 @@ export const es = {
     errSignInFailed: 'Error al iniciar sesión',
     errSignUpFailed: 'Error al registrarse',
   },
+  banner: {
+    today: 'Se renueva hoy: {{name}} · {{amount}}',
+    tomorrow: 'Se renueva mañana: {{name}} · {{amount}}',
+    dismiss: 'Cerrar',
+  },
   dashboard: {
     statistics: 'Estadísticas',
     settings: 'Ajustes',

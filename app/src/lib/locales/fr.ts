@@ -52,6 +52,11 @@ export const fr = {
     errSignInFailed: 'Échec de la connexion',
     errSignUpFailed: 'Échec de l’inscription',
   },
+  banner: {
+    today: 'Renouvellement aujourd’hui : {{name}} · {{amount}}',
+    tomorrow: 'Renouvellement demain : {{name}} · {{amount}}',
+    dismiss: 'Fermer',
+  },
   dashboard: {
     statistics: 'Statistiques',
     settings: 'Réglages',

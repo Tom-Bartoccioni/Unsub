@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Subscription } from '@/types';
-import { imminentRenewals, shouldShowBanner, utcDay } from './renewals';
+import { imminentRenewals, parseDismissal, shouldShowBanner, utcDay } from './renewals';
 
 const now = new Date('2026-12-12T15:00:00Z');
 
@@ -85,5 +85,29 @@ describe('shouldShowBanner', () => {
   it('never shows with no ids', () => {
     expect(shouldShowBanner(null, d, [])).toBe(false);
     expect(shouldShowBanner({ date: '2026-12-11', ids: ['a'] }, d, [])).toBe(false);
+  });
+});
+
+describe('parseDismissal', () => {
+  it('parses a valid dismissal', () => {
+    expect(parseDismissal('{"date":"2026-12-12","ids":["a","b"]}')).toEqual({
+      date: '2026-12-12',
+      ids: ['a', 'b'],
+    });
+  });
+
+  it('returns null for null and invalid JSON', () => {
+    expect(parseDismissal(null)).toBeNull();
+    expect(parseDismissal('{nope')).toBeNull();
+  });
+
+  it('returns null for wrong shapes', () => {
+    expect(parseDismissal('42')).toBeNull();
+    expect(parseDismissal('null')).toBeNull();
+    expect(parseDismissal('[]')).toBeNull();
+    expect(parseDismissal('{"date":5,"ids":[]}')).toBeNull();
+    expect(parseDismissal('{"date":"2026-12-12"}')).toBeNull();
+    expect(parseDismissal('{"date":"2026-12-12","ids":"a"}')).toBeNull();
+    expect(parseDismissal('{"date":"2026-12-12","ids":["a",1]}')).toBeNull();
   });
 });

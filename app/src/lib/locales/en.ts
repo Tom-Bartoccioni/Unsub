@@ -52,6 +52,11 @@ export const en = {
     errSignInFailed: 'Sign-in failed',
     errSignUpFailed: 'Sign-up failed',
   },
+  banner: {
+    today: 'Renews today: {{name}} · {{amount}}',
+    tomorrow: 'Renews tomorrow: {{name}} · {{amount}}',
+    dismiss: 'Dismiss',
+  },
   dashboard: {
     statistics: 'Statistics',
     settings: 'Settings',
