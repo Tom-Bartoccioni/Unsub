@@ -101,6 +101,8 @@ export const es = {
     reactivate: 'Reactivar',
     ghostThis: 'Marcar como fantasma',
     deletePermanently: 'Eliminar permanentemente',
+    deleteConfirm: '¿Eliminar esta suscripción?',
+    deleteConfirmYes: 'Eliminar',
     failedUpdate: 'Error al actualizar',
     failedDelete: 'Error al eliminar',
   },

@@ -100,6 +100,8 @@ export const en = {
     reactivate: 'Reactivate',
     ghostThis: 'Ghost This Sub',
     deletePermanently: 'Delete permanently',
+    deleteConfirm: 'Delete this subscription?',
+    deleteConfirmYes: 'Delete',
     failedUpdate: 'Failed to update',
     failedDelete: 'Failed to delete',
   },

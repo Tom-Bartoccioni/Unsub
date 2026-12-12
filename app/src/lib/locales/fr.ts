@@ -100,6 +100,8 @@ export const fr = {
     reactivate: 'Réactiver',
     ghostThis: 'Résilier cet abonnement',
     deletePermanently: 'Supprimer définitivement',
+    deleteConfirm: 'Supprimer cet abonnement ?',
+    deleteConfirmYes: 'Supprimer',
     failedUpdate: 'Échec de la mise à jour',
     failedDelete: 'Échec de la suppression',
   },

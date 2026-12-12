@@ -49,6 +49,11 @@ export function SubscriptionDetailModal({
   // Open the reactivation modal (re-asks price/cycle) instead of a silent
   // un-ghost, so a fresh life-cycle period is created with current values.
   const [reactivateOpen, setReactivateOpen] = useState(false);
+  // Inline two-step confirmation for the irreversible delete.
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  useEffect(() => {
+    setConfirmingDelete(false);
+  }, [visible, sub?.id]);
 
   const brand = sub ? categoryFor(sub.provider) : null;
   // Brand color priority: CURATED brandColor (categories.ts, null for unknowns
@@ -330,9 +335,35 @@ export function SubscriptionDetailModal({
               </Text>
             </Pressable>
 
-            <Pressable style={styles.deleteLink} onPress={onDelete} disabled={busy}>
-              <Text style={styles.deleteLinkText}>{t('detail.deletePermanently')}</Text>
-            </Pressable>
+            {confirmingDelete ? (
+              <View style={styles.confirmRow}>
+                <Text style={styles.confirmText}>{t('detail.deleteConfirm')}</Text>
+                <View style={styles.confirmButtons}>
+                  <Pressable
+                    style={[styles.confirmCancel, busy && styles.disabled]}
+                    onPress={() => setConfirmingDelete(false)}
+                    disabled={busy}
+                  >
+                    <Text style={styles.confirmCancelText}>{t('common.cancel')}</Text>
+                  </Pressable>
+                  <Pressable
+                    style={[styles.confirmYes, busy && styles.disabled]}
+                    onPress={onDelete}
+                    disabled={busy}
+                  >
+                    <Text style={styles.confirmYesText}>{t('detail.deleteConfirmYes')}</Text>
+                  </Pressable>
+                </View>
+              </View>
+            ) : (
+              <Pressable
+                style={styles.deleteLink}
+                onPress={() => setConfirmingDelete(true)}
+                disabled={busy}
+              >
+                <Text style={styles.deleteLinkText}>{t('detail.deletePermanently')}</Text>
+              </Pressable>
+            )}
           </ScrollView>
         </View>
       </View>
@@ -558,6 +589,25 @@ function makeStyles(colors: ColorSet) {
     ghostButtonText: { color: colors.textPrimary, fontSize: 15, fontWeight: '600' },
     deleteLink: { paddingVertical: 8, alignItems: 'center' },
     deleteLinkText: { color: colors.danger, fontSize: 13, fontWeight: '500' },
+    confirmRow: { alignItems: 'center', gap: spacing.sm, paddingVertical: 8 },
+    confirmText: { color: colors.textPrimary, fontSize: 14, fontWeight: '500' },
+    confirmButtons: { flexDirection: 'row', gap: spacing.sm },
+    confirmCancel: {
+      paddingVertical: 10,
+      paddingHorizontal: 20,
+      borderRadius: radius.pill,
+      borderWidth: 1,
+      borderColor: colors.borderStrong,
+      backgroundColor: colors.card,
+    },
+    confirmCancelText: { color: colors.textPrimary, fontSize: 14, fontWeight: '600' },
+    confirmYes: {
+      paddingVertical: 10,
+      paddingHorizontal: 20,
+      borderRadius: radius.pill,
+      backgroundColor: colors.danger,
+    },
+    confirmYesText: { color: '#fff', fontSize: 14, fontWeight: '600' },
     disabled: { opacity: 0.6 },
   });
 }
