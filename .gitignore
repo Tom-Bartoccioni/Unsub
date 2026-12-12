@@ -64,5 +64,12 @@ drizzle/
 .claude/settings.local.json
 
 # Local build logs
-app/build-log.txt
-app/build-samsung.txt
+app/build-*.txt
+
+.claude/worktrees/
+CLAUDE.local.md
+
+# Depot public : instructions et etat Claude hors de git
+CLAUDE.md
+ETAT.md
+.claude/

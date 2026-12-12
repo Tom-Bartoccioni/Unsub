@@ -19,7 +19,6 @@
     "build:catalog-seed": "tsx scripts/build-catalog-seed.ts",
     "rollover": "tsx src/jobs/rollover.ts",
     "notify-renewals": "tsx src/jobs/notify-renewals.ts",
-    "sync-cancellations": "tsx src/jobs/sync-cancellations.ts",
     "backfill:recent-events": "tsx src/jobs/backfill-recent-events.ts"
   },
   "dependencies": {
