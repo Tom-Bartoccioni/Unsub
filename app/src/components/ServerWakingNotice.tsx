@@ -20,7 +20,7 @@ export function ServerWakingNotice() {
   return (
     <View
       pointerEvents="none"
-      style={[styles.wrap, { bottom: insets.bottom + spacing.lg }]}
+      style={[styles.wrap, { bottom: insets.bottom + spacing.lg + 56 + spacing.sm }]}
       accessibilityLiveRegion="polite"
     >
       <View style={styles.pill}>
@@ -38,6 +38,8 @@ const makeStyles = (colors: ColorSet) =>
       left: spacing.lg,
       right: spacing.lg,
       alignItems: 'center',
+      zIndex: 10,
+      elevation: 10,
     },
     pill: {
       flexDirection: 'row',
@@ -50,5 +52,5 @@ const makeStyles = (colors: ColorSet) =>
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: colors.borderStrong,
     },
-    text: { color: colors.textPrimary, fontSize: 13 },
+    text: { color: colors.textPrimary, fontSize: 13, flexShrink: 1, textAlign: 'center' },
   });

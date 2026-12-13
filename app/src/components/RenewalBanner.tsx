@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
-import { usePrefs, useT, useTheme } from '@/state/preferences';
-import { convert, formatPrice } from '@/lib/money';
+import { useT, useTheme } from '@/state/preferences';
+import { formatPrice } from '@/lib/money';
 import {
   imminentRenewals,
   parseDismissal,
@@ -25,7 +25,6 @@ export function RenewalBanner({
 }) {
   const colors = useTheme();
   const { t } = useT();
-  const { prefs } = usePrefs();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   // undefined = still reading storage; null = nothing (valid) stored.
   const [dismissed, setDismissed] = useState<BannerDismissal | null | undefined>(undefined);
@@ -71,10 +70,7 @@ export function RenewalBanner({
             <Text style={styles.lineText} numberOfLines={1}>
               {t(day === 'today' ? 'banner.today' : 'banner.tomorrow', {
                 name: sub.provider,
-                amount: formatPrice(
-                  convert(sub.amount, sub.currency, prefs.displayCurrency),
-                  prefs.displayCurrency,
-                ),
+                amount: formatPrice(sub.amount, sub.currency),
               })}
             </Text>
           </Pressable>

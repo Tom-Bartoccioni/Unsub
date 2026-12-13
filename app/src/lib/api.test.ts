@@ -64,6 +64,20 @@ describe('apiFetch', () => {
     });
   });
 
+  it('throws ApiError on a 200 with a non-JSON body', async () => {
+    vi.stubGlobal('fetch', () => Promise.resolve(new Response('<html>', { status: 200 })));
+    await expect(apiFetch('/x')).rejects.toMatchObject({
+      name: 'ApiError',
+      status: 200,
+      body: '<html>',
+    });
+  });
+
+  it('resolves null on an empty 200 body', async () => {
+    vi.stubGlobal('fetch', () => Promise.resolve(new Response('', { status: 200 })));
+    await expect(apiFetch('/x')).resolves.toBeNull();
+  });
+
   it('resolves with parsed JSON on 200', async () => {
     vi.stubGlobal('fetch', () =>
       Promise.resolve(new Response(JSON.stringify({ ok: 1 }), { status: 200 })),

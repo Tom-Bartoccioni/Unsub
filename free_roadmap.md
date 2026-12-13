@@ -13,19 +13,19 @@
 
 ## Free vs premium scope
 
-| Feature                                       | Free                 | Premium                     |
-| --------------------------------------------- | -------------------- | --------------------------- |
-| Sign-up / sign-in (Firebase)                  | ✓ (already shipped)  | ✓                           |
-| Manual add / edit / delete subscription       | ✓ (already shipped)  | ✓                           |
-| Combined cost (monthly + yearly per currency) | ✓ (already shipped)  | ✓                           |
-| Mark as trial / cancelled                     | ✓ (already shipped)  | ✓                           |
-| In-app "Charges this week" banner             | ✓ (already shipped)  | ✓                           |
-| **Pre-charge native push notification**       | **✓ (this roadmap)** | ✓                           |
-| Gmail / Outlook scanning                      | —                    | ✓ (already shipped, hidden) |
-| Bank account scanning                         | —                    | future                      |
-| Virtual cards / Kill Switch                   | —                    | future (PRD Phase 2)        |
-| Ghost detection                               | —                    | future (PRD Phase 3)        |
-| Browser auto-fill extension                   | —                    | future (PRD Phase 4)        |
+| Feature                                       | Free                | Premium                     |
+| --------------------------------------------- | ------------------- | --------------------------- |
+| Sign-up / sign-in (Firebase)                  | ✓ (already shipped) | ✓                           |
+| Manual add / edit / delete subscription       | ✓ (already shipped) | ✓                           |
+| Combined cost (monthly + yearly per currency) | ✓ (already shipped) | ✓                           |
+| Mark as trial / cancelled                     | ✓ (already shipped) | ✓                           |
+| In-app "Charges this week" banner             | ✓ (already shipped) | ✓                           |
+| **Pre-charge native push notification**       | **✓ (shipped)**     | ✓                           |
+| Gmail / Outlook scanning                      | —                   | ✓ (already shipped, hidden) |
+| Bank account scanning                         | —                   | future                      |
+| Virtual cards / Kill Switch                   | —                   | future (PRD Phase 2)        |
+| Ghost detection                               | —                   | future (PRD Phase 3)        |
+| Browser auto-fill extension                   | —                   | future (PRD Phase 4)        |
 
 ---
 
@@ -37,9 +37,9 @@ Same conventions as [ROADMAP.md](ROADMAP.md): `[ ]` todo · `[~]` in progress ·
 
 ## Current Focus
 
-- **Status (2026-11-05):** Phase F3 (native push + hourly cron) is **shipped**: `push_tokens` and `user_timezone` migrations, `POST /me/push-tokens`, `POST /admin/notify-renewals`, `notify-renewals.yml` (hourly) and `rollover.yml` (daily). Parts of F1 are in (currency formatting via `Intl.NumberFormat`, cancelled state, reactivate flow). The checkboxes below have not been flipped one by one; treat this note as the source of truth.
-- **Status (2026-12-12):** Phases F1 and F2 are **done** on `feat/free-tier-polish`. Tasks were adapted to the card + detail modal UI: F1-T01 was already in place (ghost / reactivate in the modal). F1-T02 is an inline confirm row in the detail modal ("Delete permanently" link, no ✕ button). F1-T03 shows a welcome line and an "Add my first subscription" button instead of auto-opening the wizard. F1-T05 persists the "Show cancelled" switch in AsyncStorage (not `expo-secure-store`, which is not available on web). F2-T03 stores the dismissal in AsyncStorage for the same reason. F2-T04 opens the subscription's detail modal instead of scrolling to a card. Also added: API calls abort after 60 s, and a global notice shows after 5 s while the API wakes up.
-- **Next:** hosted web build of the app as a public demo.
+- **Status (2026-11-05):** Phase F3 (native push + hourly cron) is **shipped**: `push_tokens` and `user_timezone` migrations, `POST /me/push-tokens`, `POST /admin/notify-renewals`, `notify-renewals.yml` (hourly) and `rollover.yml` (daily). Parts of F1 are in (currency formatting via `Intl.NumberFormat`, cancelled state, reactivate flow). The checkboxes below are now up to date as of 2026-12-12.
+- **Status (2026-12-12):** Phases F1 and F2 are **done** (2026-12-12). Tasks were adapted to the card + detail modal UI: F1-T01 was already in place (ghost / reactivate in the modal). F1-T02 is an inline confirm row in the detail modal ("Delete permanently" link, no ✕ button). F1-T03 shows a welcome line and an "Add my first subscription" button instead of auto-opening the wizard. F1-T04 formats prices with the app language (not the browser default). F1-T05 persists the "Show cancelled" switch in AsyncStorage (not `expo-secure-store`, which is not available on web). F2-T02 places the banner above the summary cards (not above the page header). F2-T03 stores the dismissal in AsyncStorage for the same reason. F2-T04 opens the subscription's detail modal instead of scrolling to a card. Also added: API calls abort after 60 s, and a global notice shows after 5 s while the API wakes up.
+- **Next:** premium scope (Gmail scan, CASA verification, billing) to be defined.
 - **Last updated:** 2026-12-12
 
 ---
@@ -90,7 +90,7 @@ Same conventions as [ROADMAP.md](ROADMAP.md): `[ ]` todo · `[~]` in progress ·
 
 ---
 
-## Phase F3 — Native push (Expo) + daily cron `[ ]`
+## Phase F3 — Native push (Expo) + daily cron `[x]`
 
 **Goal:** even when the app is closed, the user gets a push 24h before a subscription renews.
 
@@ -98,19 +98,19 @@ Same conventions as [ROADMAP.md](ROADMAP.md): `[ ]` todo · `[~]` in progress ·
 
 **Tasks:**
 
-- `[ ]` `F3-T01` Drizzle schema: `notification_prefs` (user_id, push_enabled bool, hours_before int default 24, updated_at).
-- `[ ]` `F3-T02` Drizzle schema: `device_push_tokens` (id, user_id FK, expo_push_token unique, platform, last_seen_at).
-- `[ ]` `F3-T03` Drizzle schema: `notification_log` (subscription_id + scheduled_for unique — prevents duplicate sends across cron runs).
-- `[ ]` `F3-T04` `lib/expo-push.ts` — wrapper around `https://exp.host/--/api/v2/push/send`, batched (≤100 tokens per request).
-- `[ ]` `F3-T05` Backend: `POST /devices/register` (auth-gated) accepts `{ token, platform }`, upserts.
-- `[ ]` `F3-T06` Backend: `GET /notification-prefs` and `PATCH /notification-prefs` — auth-gated.
-- `[ ]` `F3-T07` Backend: `POST /notify/run` — guarded by `X-Cron-Secret` header equal to `CRON_SECRET` env var. Finds active+trial subs renewing in the next `hours_before` window, looks up registered tokens, sends pushes, writes to `notification_log`.
-- `[ ]` `F3-T08` Frontend: install `expo-notifications`. After sign-in, request permission, get an Expo push token via `getExpoPushTokenAsync`, POST to `/devices/register`.
-- `[ ]` `F3-T09` Frontend: a small "Notifications" section on the dashboard with a toggle (push on/off) wired to `PATCH /notification-prefs`.
-- `[ ]` `F3-T10` `.github/workflows/notify-cron.yml` — runs daily at 09:00 UTC, hits `/notify/run` with the cron secret. Secret stored as a GitHub Actions repo secret.
-- `[ ]` `F3-T11` `eas init` to link the project to your Expo account (writes `extra.eas.projectId` into `app.json`). One-time.
-- `[ ]` `F3-T12` First Android dev-client / preview build via EAS so push actually works on a real device. (Expo Go can receive pushes too, but only via Expo's hosted projects.)
-- `[ ]` `F3-T13` README — document `CRON_SECRET`, the cron workflow, and the EAS setup steps.
+- `[x]` `F3-T01` Drizzle schema: `notification_prefs` (user_id, push_enabled bool, hours_before int default 24, updated_at).
+- `[x]` `F3-T02` Drizzle schema: `device_push_tokens` (id, user_id FK, expo_push_token unique, platform, last_seen_at).
+- `[x]` `F3-T03` Drizzle schema: `notification_log` (subscription_id + scheduled_for unique — prevents duplicate sends across cron runs).
+- `[x]` `F3-T04` `lib/expo-push.ts` — wrapper around `https://exp.host/--/api/v2/push/send`, batched (≤100 tokens per request).
+- `[x]` `F3-T05` Backend: `POST /devices/register` (auth-gated) accepts `{ token, platform }`, upserts.
+- `[x]` `F3-T06` Backend: `GET /notification-prefs` and `PATCH /notification-prefs` — auth-gated.
+- `[x]` `F3-T07` Backend: `POST /notify/run` — guarded by `X-Cron-Secret` header equal to `CRON_SECRET` env var. Finds active+trial subs renewing in the next `hours_before` window, looks up registered tokens, sends pushes, writes to `notification_log`.
+- `[x]` `F3-T08` Frontend: install `expo-notifications`. After sign-in, request permission, get an Expo push token via `getExpoPushTokenAsync`, POST to `/devices/register`.
+- `[x]` `F3-T09` Frontend: a small "Notifications" section on the dashboard with a toggle (push on/off) wired to `PATCH /notification-prefs`.
+- `[x]` `F3-T10` `.github/workflows/notify-cron.yml` — runs daily at 09:00 UTC, hits `/notify/run` with the cron secret. Secret stored as a GitHub Actions repo secret.
+- `[x]` `F3-T11` `eas init` to link the project to your Expo account (writes `extra.eas.projectId` into `app.json`). One-time.
+- `[x]` `F3-T12` First Android dev-client / preview build via EAS so push actually works on a real device. (Expo Go can receive pushes too, but only via Expo's hosted projects.)
+- `[x]` `F3-T13` README — document `CRON_SECRET`, the cron workflow, and the EAS setup steps.
 
 ---
 

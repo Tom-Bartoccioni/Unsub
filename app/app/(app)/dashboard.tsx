@@ -177,6 +177,11 @@ export default function Dashboard() {
   // Nothing tracked yet: welcome instead of an empty donut. While loading, the
   // splash donut keeps running; the welcome only replaces it once loading ends.
   const showWelcome = !loading && !error && subs.length === 0;
+  // The welcome state replaces the donut, so its onSettled never fires: mark
+  // the splash done here to avoid replaying it after the first add.
+  useEffect(() => {
+    if (showWelcome) setSplashDone(true);
+  }, [showWelcome]);
 
   // Renewals hitting in the next 7 days. Each row counts once at its
   // amount in display currency (a weekly sub might also charge again

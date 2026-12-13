@@ -57,10 +57,12 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
     const res = await fetch(`${API_URL}${path}`, { ...init, headers, signal: controller.signal });
     const text = await res.text();
     let body: unknown = text || null;
+    let parsed = true;
     try {
       body = text ? JSON.parse(text) : null;
     } catch {
       // Non-JSON body (e.g. an HTML 502 page): keep the raw text.
+      parsed = false;
     }
     if (!res.ok) {
       const message =
@@ -69,6 +71,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
           : `Request failed: ${res.status}`;
       throw new ApiError(res.status, message, body);
     }
+    if (text && !parsed) throw new ApiError(res.status, t('common.somethingWrong'), text);
     return body as T;
   } catch (e) {
     if (timedOut) throw new ApiError(0, t('common.serverTimeout'));
