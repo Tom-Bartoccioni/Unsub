@@ -363,7 +363,7 @@ function ServiceStep({
   const [search, setSearch] = useState(draft.provider);
 
   const filtered = useMemo(
-    () => (search.trim() ? catalog.search(search) : catalog.services.slice(0, 40)),
+    () => (search.trim() ? catalog.search(search) : catalog.search('', 40)),
     [search, catalog],
   );
 

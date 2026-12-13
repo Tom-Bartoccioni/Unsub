@@ -8,6 +8,7 @@
 
 import type { CatalogPlan, CatalogService } from './types';
 import { defaultPlan } from './types';
+import { popularityRank } from './popularity';
 import { VIDEO_STREAMING } from './video';
 import { MUSIC_AUDIO } from './music';
 import { PRODUCTIVITY } from './productivity';
@@ -84,6 +85,14 @@ function norm(s: string): string {
     .trim();
 }
 
+// Most popular first, then name A to Z (unranked ids tie at Infinity).
+function byPopularity(a: CatalogService, b: CatalogService): number {
+  const ra = popularityRank(a.id);
+  const rb = popularityRank(b.id);
+  if (ra !== rb) return ra < rb ? -1 : 1;
+  return a.name.localeCompare(b.name);
+}
+
 export type CatalogSearch = {
   search: (query: string, limit?: number) => CatalogService[];
   byId: (id: string) => CatalogService | undefined;
@@ -92,7 +101,8 @@ export type CatalogSearch = {
 // Build ranked search + id lookup over an ARBITRARY service list. Used both by
 // the static bundled CATALOG below and by the runtime catalog (lib/catalog),
 // which rebuilds this over the API-refreshed list. Ranking: exact name >
-// prefix > word-boundary/alias > substring, so "net" surfaces Netflix first.
+// prefix > word-boundary/alias > substring, then popularity, then name; with no
+// query, most popular first. "net" surfaces Netflix first.
 export function buildSearch(services: CatalogService[]): CatalogSearch {
   const byId = new Map(services.map((s) => [s.id, s]));
   const index = services.map((svc) => ({
@@ -102,7 +112,7 @@ export function buildSearch(services: CatalogService[]): CatalogSearch {
   }));
   const search = (query: string, limit = 30): CatalogService[] => {
     const q = norm(query);
-    if (!q) return services.slice(0, limit);
+    if (!q) return [...services].sort(byPopularity).slice(0, limit);
     const scored: { svc: CatalogService; score: number }[] = [];
     for (const { svc, hay, nName } of index) {
       let score = 0;
@@ -113,7 +123,7 @@ export function buildSearch(services: CatalogService[]): CatalogSearch {
       else if (hay.includes(q)) score = 40;
       if (score > 0) scored.push({ svc, score });
     }
-    scored.sort((a, b) => b.score - a.score || a.svc.name.localeCompare(b.svc.name));
+    scored.sort((a, b) => b.score - a.score || byPopularity(a.svc, b.svc));
     return scored.slice(0, limit).map((s) => s.svc);
   };
   return { search, byId: (id: string) => byId.get(id) };
